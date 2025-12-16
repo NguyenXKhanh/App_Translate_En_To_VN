@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:background="#F5F5F5">
+
+    <!-- Tiêu đề -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Dịch Văn Bản và Tra Từ"
+        android:textSize="28sp"
+        android:textStyle="bold"
+        android:textColor="#212121"
+        android:paddingBottom="20dp"
+        android:gravity="center_horizontal" />
+
+    <!-- Thanh nhập từ và nút tìm kiếm -->
+    <androidx.cardview.widget.CardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
+        app:cardCornerRadius="12dp"
+        app:cardElevation="4dp"
+        app:cardBackgroundColor="#FFFFFF">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:padding="8dp">
+
+            <EditText
+                android:id="@+id/dictionaryInput"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:hint="Nhập từ tiếng Anh để tra cứu"
+                android:textSize="16sp"
+                android:textColor="#212121"
+                android:textColorHint="#B0BEC5"
+                android:background="@null"
+                android:padding="12dp"
+                android:inputType="text"
+                android:imeOptions="actionSearch" />
+
+            <Button
+                android:id="@+id/dictionarySearchButton"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:text="Tìm kiếm"
+                android:textSize="14sp"
+                android:textColor="#FFFFFF"
+                android:backgroundTint="#673AB7"
+                android:paddingHorizontal="16dp"
+                app:cornerRadius="8dp"
+                android:elevation="2dp" />
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+
+    <!-- Khu vực dịch văn bản -->
+    <androidx.cardview.widget.CardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
+        app:cardCornerRadius="12dp"
+        app:cardElevation="4dp"
+        app:cardBackgroundColor="#FFFFFF">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <EditText
+                android:id="@+id/inputText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="70dp"
+                android:maxHeight="200dp"
+                android:hint="Nhập văn bản tiếng Anh"
+                android:textSize="16sp"
+                android:textColor="#212121"
+                android:textColorHint="#B0BEC5"
+                android:background="@null"
+                android:padding="12dp"
+                android:inputType="textMultiLine"
+                android:gravity="top|start"
+                android:scrollbars="vertical"
+                android:overScrollMode="always"
+                android:scrollbarStyle="insideInset"
+                android:scrollbarThumbVertical="@android:color/darker_gray" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="#E0E0E0"
+                android:layout_marginVertical="8dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="end">
+
+                <ImageButton
+                    android:id="@+id/speakButton"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="Phát âm"
+                    android:padding="12dp"
+                    android:src="@android:drawable/ic_lock_silent_mode_off"
+                    android:tint="#673AB7"
+                    android:scaleType="centerInside" />
+
+                <ImageButton
+                    android:id="@+id/imageSearchButton"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="Tìm kiếm bằng hình ảnh"
+                    android:padding="12dp"
+                    android:src="@android:drawable/stat_sys_upload_done"
+                    android:tint="#673AB7"
+                    android:scaleType="centerInside" />
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+
+    <!-- ProgressBar -->
+    <ProgressBar
+        android:id="@+id/progressBar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:visibility="gone"
+        android:layout_marginVertical="16dp" />
+
+    <!-- Nút Dịch -->
+    <Button
+        android:id="@+id/translateButton"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:layout_marginVertical="16dp"
+        android:text="Dịch"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:textColor="#FFFFFF"
+        android:backgroundTint="#673AB7"
+        android:padding="12dp"
+        app:cornerRadius="12dp"
+        android:elevation="4dp"
+        android:transitionName="translateButton" />
+
+    <!-- Khu vực hiển thị kết quả -->
+    <androidx.cardview.widget.CardView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginBottom="16dp"
+        app:cardCornerRadius="12dp"
+        app:cardElevation="4dp"
+        app:cardBackgroundColor="#FFFFFF">
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fillViewport="true">
+
+            <TextView
+                android:id="@+id/outputText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Kết quả dịch sẽ hiển thị ở đây"
+                android:textSize="16sp"
+                android:textColor="#424242"
+                android:padding="16dp"
+                android:lineSpacingExtra="4dp" />
+        </ScrollView>
+    </androidx.cardview.widget.CardView>
+
+    <!-- Nút Lịch sử tìm kiếm -->
+    <Button
+        android:id="@+id/historyButton"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:text="Lịch sử tìm kiếm"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:textColor="#673AB7"
+        android:backgroundTint="#E8EAF6"
+        android:padding="12dp"
+        app:cornerRadius="12dp"
+        android:elevation="4dp"
+        android:transitionName="historyButton" />
+
+</LinearLayout>
